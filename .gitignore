@@ -1,0 +1,10 @@
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.pkl
+*.h5
+*.npy
+*.tif
+*.tiff
+output*/
+data/final/
