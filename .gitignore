@@ -1,9 +1,10 @@
 .ipynb_checkpoints/
 __pycache__/
 *.pyc
+Thumbs.db
 *.pkl
 *.h5
 *.npy
 *.tif
 *.tiff
-output*/
+/output*/

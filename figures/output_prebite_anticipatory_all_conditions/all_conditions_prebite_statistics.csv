@@ -1,0 +1,7 @@
+condition,condition_label,n_neurons,min_gap_s,baseline_win,anticipatory_win,population_delta,population_p_two_sided_shift,stars,population_label,n_pre_up_single_neuron_uncorrected,n_pre_down_single_neuron_uncorrected,n_pre_up_single_neuron_fdr,n_pre_down_single_neuron_fdr
+softwood,Softwood,313,1.0,"(-6.0, -4.0)","(-1.0, 0.0)",1.0243844325275115,0.013986013986013986,*,pre_up,56,14,0,0
+food,Food,272,1.0,"(-6.0, -4.0)","(-1.0, 0.0)",1.106411144689234,0.03796203796203796,*,pre_up,36,6,0,0
+silicon,Silicone,306,1.0,"(-6.0, -4.0)","(-1.0, 0.0)",0.9398502168979673,0.06793206793206794,ns,pre_up,45,24,0,0
+styrofoam,Styrofoam,304,1.0,"(-6.0, -4.0)","(-1.0, 0.0)",1.4533910679048339,0.001998001998001998,**,pre_up,71,30,0,0
+sponge,Sponge,293,1.0,"(-6.0, -4.0)","(-1.0, 0.0)",0.7975885504122434,0.005994005994005994,**,pre_up,41,21,0,0
+cricket,Cricket,281,1.0,"(-6.0, -4.0)","(-1.0, 0.0)",0.730642998926385,0.005994005994005994,**,pre_up,51,22,0,0
