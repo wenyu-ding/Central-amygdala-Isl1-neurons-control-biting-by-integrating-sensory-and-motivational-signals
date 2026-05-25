@@ -1,25 +1,32 @@
-# Figure 1 analysis notebooks
+# Central amygdala Isl1 neurons control biting by integrating sensory and motivational signals
 
-This repository contains selected analysis notebooks and compact exported data tables for the Figure 1 calcium-imaging / behavior analyses.
+This repository contains analysis notebooks, processed data tables, and generated figure outputs for Figure 1 analyses in the study **Central amygdala Isl1 neurons control biting by integrating sensory and motivational signals**.
 
-## Contents
+The uploaded branch focuses on publication-ready Figure 1 analysis code and outputs. The linguinine condition was removed from this version.
 
-- `notebooks/figure1_wenyu_new_1_visual_group_heatmap_final_fixed_prebite.ipynb`
-  - Multi-material heatmap and population-average plotting workflow.
-- `notebooks/for_new_figure1_HIJ_step1_May9_anticipatory_prebite_added.ipynb`
-  - Peri-event and pre-bite activity analysis workflow.
-- `notebooks/linguinine_individual_file_choose_bouts_separate_behavior_KEEP_CHEWING.ipynb`
-  - Linguinine single-file/bout plotting workflow that keeps biting and chewing annotations.
-- `data/`
-  - Exported event-aligned activity CSV files for linguinine, silicon, and styrofoam.
+## Repository Layout
+
+- `notebooks/code for final figures/`
+  - `Figure1_multi_material_heatmap_population_prebite.ipynb`
+    - Builds multi-material peri-event heatmaps, population-average traces, and all-condition pre-bite summary plots.
+  - `figure1_states_comparation.ipynb`
+    - Compares neuronal activity during biting and matched non-biting periods.
+- `notebooks/code for preprocess/`
+  - Preprocessing notebooks and helper code used to prepare TTL, behavior, calcium trace, and merged data tables.
+- `data/final/`
+  - Processed per-condition CSV files used by the final figure notebooks.
+  - Included conditions: `styrofoam`, `softwood`, `sponge`, `food`, `cricket`, and `silicon`.
 - `figures/`
-  - Selected exported population heatmap figures.
+  - Regenerated figure outputs from the final figure notebooks.
+  - Includes per-condition heatmaps/line plots, population heatmap summaries, pre-bite all-condition statistics, and biting vs non-biting comparison output.
 
-## Data note
+## Main Outputs
 
-The notebooks were copied from the working analysis folder and outputs were cleared for easier review in GitHub. Absolute local paths in the copied notebooks were replaced with relative placeholder paths where possible.
-
-The full raw per-condition CSV folders are not included here. To rerun the notebooks from raw data, place the source CSV folders under `data/final/` or update the `CONDITION_DIRS` dictionary near the top of each notebook.
+- `figures/multi_material_heatmap_population_average.png`
+- `figures/heatmap_lineplot_2p3cm/`
+- `figures/peri_event_lineplot_6cm/`
+- `figures/output_prebite_anticipatory_all_conditions/`
+- `figures/figure1_states_comparation_biting_vs_non_biting_3cm_300dpi.png`
 
 ## Environment
 
@@ -29,4 +36,23 @@ Install the Python dependencies with:
 pip install -r requirements.txt
 ```
 
-The notebooks were developed with Python, pandas, NumPy, matplotlib, seaborn, and SciPy.
+The notebooks use Python with NumPy, pandas, matplotlib, seaborn, SciPy, and Jupyter.
+
+## Reproducing Figures
+
+Run notebooks from the repository root so relative paths resolve correctly:
+
+```bash
+jupyter notebook
+```
+
+Then execute:
+
+1. `notebooks/code for final figures/Figure1_multi_material_heatmap_population_prebite.ipynb`
+2. `notebooks/code for final figures/figure1_states_comparation.ipynb`
+
+Generated outputs are written to `figures/`.
+
+## Data Note
+
+The CSV files in `data/final/` are processed analysis inputs. Raw acquisition files are not included in this repository.
