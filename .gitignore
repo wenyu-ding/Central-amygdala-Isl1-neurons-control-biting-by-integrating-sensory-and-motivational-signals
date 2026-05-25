@@ -7,4 +7,3 @@ __pycache__/
 *.tif
 *.tiff
 output*/
-data/final/
