@@ -8,7 +8,7 @@ The uploaded branch focuses on publication-ready Figure 1 analysis code and outp
 
 - `notebooks/code for final figures/`
   - `Figure1_multi_material_heatmap_population_prebite.ipynb`
-    - Builds multi-material peri-event heatmaps, population-average traces, and all-condition pre-bite summary plots.
+    - Builds the multi-material sorted heatmap with population/class traces and the all-condition pre-bite summary plots.
   - `figure1_states_comparation.ipynb`
     - Compares neuronal activity during biting and matched non-biting periods.
 - `notebooks/code for preprocess/`
@@ -18,13 +18,11 @@ The uploaded branch focuses on publication-ready Figure 1 analysis code and outp
   - Included conditions: `styrofoam`, `softwood`, `sponge`, `food`, `cricket`, and `silicon`.
 - `figures/`
   - Regenerated figure outputs from the final figure notebooks.
-  - Includes per-condition heatmaps/line plots, population heatmap summaries, pre-bite all-condition statistics, and biting vs non-biting comparison output.
+  - Includes the multi-material heatmap/class-trace panel, pre-bite all-condition statistics, and biting vs non-biting comparison output.
 
 ## Main Outputs
 
-- `figures/multi_material_heatmap_population_average.png`
-- `figures/heatmap_lineplot_2p3cm/`
-- `figures/peri_event_lineplot_6cm/`
+- `figures/multi_material_heatmap_with_class_trace/`
 - `figures/output_prebite_anticipatory_all_conditions/`
 - `figures/figure1_states_comparation_biting_vs_non_biting_3cm_300dpi.png`
 
