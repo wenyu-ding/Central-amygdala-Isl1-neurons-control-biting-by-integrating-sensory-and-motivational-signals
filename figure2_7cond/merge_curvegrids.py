@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 import matplotlib.backends.backend_pdf as mpdf
 import io
 
-OUT_DIR = Path(r"D:\neurons\figure2_7cond\outputs")
+OUT_DIR = Path(__file__).parent / "outputs"
 OUT_PDF = OUT_DIR / "curvegrid_ALL_comparison.pdf"
 
 # Collect all curvegrid PDFs, sorted by directory then name

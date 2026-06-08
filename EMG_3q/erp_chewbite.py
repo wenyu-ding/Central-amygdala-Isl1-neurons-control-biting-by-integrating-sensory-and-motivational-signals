@@ -20,8 +20,8 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 # ─────────────────────────────────────────────────────────────
 # CONFIG
 # ─────────────────────────────────────────────────────────────
-SEG_DIR    = Path(r"D:\neurons\EMG_3q\outputs\chewbite\segments")
-OUTPUT_DIR = Path(r"D:\neurons\EMG_3q\outputs\chewbite")
+SEG_DIR    = Path(__file__).parent.parent / "EMG_3q" / "outputs" / "chewbite" / "segments"
+OUTPUT_DIR = Path(__file__).parent.parent / "EMG_3q" / "outputs" / "chewbite"
 BOUTS_CSV  = OUTPUT_DIR / "bouts.csv"
 
 FS        = 30_000

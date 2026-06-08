@@ -13,7 +13,7 @@ import analyze
 from config import FOOTPRINT_7COND
 
 
-OUT_DIR = Path(r"D:\neurons\figure2_7cond\outputs\FigureS2")
+OUT_DIR = Path(__file__).parent / "outputs" / "FigureS2"
 CONDITIONS = ["hardsilicone", "softwood", "sponge", "styrofoam", "cricket", "food"]
 DISPLAY_LABELS = {
     "hardsilicone": "Silicone",

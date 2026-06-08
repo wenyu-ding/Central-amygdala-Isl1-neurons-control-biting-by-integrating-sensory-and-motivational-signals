@@ -32,9 +32,9 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
 # ─────────────────────────────────────────────────────────────
 # CONFIG
 # ─────────────────────────────────────────────────────────────
-BASE_DIR   = Path(r"D:\neurons\EMG_3q\chewing and biting")
+BASE_DIR   = Path(__file__).parent.parent / "EMG_3q" / "chewing and biting"
 OE_ROOT    = BASE_DIR / "experiment3"
-OUTPUT_DIR = Path(r"D:\neurons\EMG_3q\outputs\chewbite")
+OUTPUT_DIR = Path(__file__).parent.parent / "EMG_3q" / "outputs" / "chewbite"
 SEG_DIR    = OUTPUT_DIR / "segments"
 
 for d in [OUTPUT_DIR, SEG_DIR]:

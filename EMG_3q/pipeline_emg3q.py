@@ -27,7 +27,7 @@ warnings.filterwarnings('ignore')
 # ═══════════════════════════════════════════════════════════════
 # CONFIG
 # ═══════════════════════════════════════════════════════════════
-BASE_DIR   = Path(r'D:\neurons\EMG_3q')
+BASE_DIR = Path(__file__).parent
 OE_ROOT    = BASE_DIR / '2026-04-28_16-36-39' / 'Record Node 109' / 'experiment2'
 OUTPUT_DIR = BASE_DIR / 'outputs'
 PREP_DIR   = OUTPUT_DIR / 'emg_preprocessed'

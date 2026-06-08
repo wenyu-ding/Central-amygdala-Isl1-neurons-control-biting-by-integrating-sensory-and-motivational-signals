@@ -270,7 +270,7 @@ def build_contact_sheet(image_paths, out_path):
 
 
 def main():
-    out_dir = Path(r"D:\neurons\figure2_7cond\outputs\hardsilicone_priority_baseline1s_recolor")
+    out_dir = Path(__file__).parent / "outputs" / "hardsilicone_priority_baseline1s_recolor"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     pivot_dict, neuron_classes = load_baseline1s_data()

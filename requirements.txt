@@ -4,3 +4,11 @@ matplotlib
 seaborn
 scipy
 jupyter
+scikit-image
+scikit-learn
+statsmodels
+plotly
+tqdm
+nbformat
+pypdf
+spikeinterface

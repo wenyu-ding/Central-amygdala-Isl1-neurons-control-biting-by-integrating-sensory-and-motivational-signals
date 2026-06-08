@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 
 
-OUT_DIR = Path(r"D:\neurons\figure2_7cond\outputs\hardsilicone_priority_baseline1s_recolor")
+OUT_DIR = Path(__file__).parent / "outputs" / "hardsilicone_priority_baseline1s_recolor"
 CLEAN_DIR = OUT_DIR / "groupedbar_csv_clean"
 
 

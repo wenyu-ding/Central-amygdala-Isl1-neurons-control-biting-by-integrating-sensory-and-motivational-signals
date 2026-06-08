@@ -9,7 +9,7 @@ from scipy.stats import mannwhitneyu
 
 warnings.filterwarnings('ignore')
 
-BASE_DIR  = Path(r'D:\neurons\EMG_3q')
+BASE_DIR = Path(__file__).parent
 OE_ROOT   = BASE_DIR / '2026-04-28_16-36-39' / 'Record Node 109' / 'experiment2'
 OUT_DIR   = BASE_DIR / 'outputs'
 FS        = 30000

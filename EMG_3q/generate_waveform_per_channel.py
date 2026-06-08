@@ -11,7 +11,7 @@ from pathlib import Path
 
 warnings.filterwarnings('ignore')
 
-BASE_DIR  = Path(r'D:\neurons\EMG_3q')
+BASE_DIR = Path(__file__).parent
 PREP_DIR  = BASE_DIR / 'outputs' / 'emg_preprocessed'
 OUT_DIR   = BASE_DIR / 'outputs' / 'figures' / '波形图'
 os.makedirs(OUT_DIR, exist_ok=True)

@@ -10,7 +10,7 @@ from scipy.signal import butter, sosfiltfilt
 
 warnings.filterwarnings('ignore')
 
-BASE_DIR = Path(r'D:\neurons\EMG_3q')
+BASE_DIR = Path(__file__).parent
 OE_ROOT  = BASE_DIR / '2026-04-28_16-36-39' / 'Record Node 109' / 'experiment2'
 OUT_DIR  = BASE_DIR / 'outputs' / 'figures'
 os.makedirs(OUT_DIR, exist_ok=True)

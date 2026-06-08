@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import analyze
 
 
-OUT_DIR = Path(r"D:\neurons\figure2_7cond\outputs\hardsilicone_priority_baseline1s_recolor")
+OUT_DIR = Path(__file__).parent / "outputs" / "hardsilicone_priority_baseline1s_recolor"
 CONDITIONS = ["hardsilicone", "softwood", "sponge", "styrofoam", "cricket", "food"]
 CM_PER_INCH = 2.54
 

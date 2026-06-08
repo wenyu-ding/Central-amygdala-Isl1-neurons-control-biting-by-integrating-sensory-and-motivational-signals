@@ -19,9 +19,9 @@ matplotlib.rcParams["ps.fonttype"]  = 42
 matplotlib.rcParams["font.family"]  = "Arial"
 matplotlib.rcParams["font.size"]    = 8
 
-OUT_BASE  = Path(r"D:\neurons\figure2_7cond\outputs\hardsilicone_priority_baseline1s")
-CACHE_DIR = Path(r"D:\neurons\figure2_7cond\cache")
-OUT_RECO  = Path(r"D:\neurons\figure2_7cond\outputs\hardsilicone_priority_baseline1s_recolor")
+OUT_BASE  = Path(__file__).parent / "outputs" / "hardsilicone_priority_baseline1s"
+CACHE_DIR = Path(__file__).parent / "cache"
+OUT_RECO  = Path(__file__).parent / "outputs" / "hardsilicone_priority_baseline1s_recolor"
 OUT_RECO.mkdir(parents=True, exist_ok=True)
 
 CONDITIONS = ["hardsilicone", "softwood", "cricket", "sponge", "styrofoam", "food"]

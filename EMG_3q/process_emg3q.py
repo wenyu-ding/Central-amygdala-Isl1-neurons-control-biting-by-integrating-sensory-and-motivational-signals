@@ -208,8 +208,8 @@ def extract_bite_times(df_index):
     df_bites.to_csv(bites_file, index=False)
     
     print(f"\n✓ Bite events extracted: {len(df_bites)} events")
-       if len(df_bites) > 0:
-           print(f"  Trials with bites: {df_bites['trial'].nunique()}")
+    if len(df_bites) > 0:
+        print(f"  Trials with bites: {df_bites['trial'].nunique()}")
     
     return df_bites
 

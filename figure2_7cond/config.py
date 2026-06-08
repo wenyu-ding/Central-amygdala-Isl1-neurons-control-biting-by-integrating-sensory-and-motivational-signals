@@ -1,36 +1,42 @@
+import os
 from pathlib import Path
 
+_REPO_ROOT = Path(__file__).parent.parent
+
 # ─── Paths ────────────────────────────────────────────────────────────────────
-DATA_ROOT    = Path(r"D:\neurons\mpicode_data")
-TRACES_DIR   = DATA_ROOT / "footprint_material" / "Traces"
-OUT_DIR      = Path(r"D:\neurons\figure2_7cond\outputs")
+# Raw data location.  Set the environment variable NEURONS_DATA_ROOT to point
+# to your local copy of the dataset, or place data under <repo>/data/.
+# Download raw data from the repository's data-availability statement.
+DATA_ROOT  = Path(os.environ.get("NEURONS_DATA_ROOT", str(_REPO_ROOT / "data")))
+TRACES_DIR = DATA_ROOT / "footprint_material" / "Traces"
+OUT_DIR    = Path(__file__).parent / "outputs"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
-CACHE_DIR    = Path(r"D:\neurons\figure2_7cond\cache")
+CACHE_DIR  = Path(__file__).parent / "cache"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
-CRICKET_ZIP    = Path(r"C:\Users\10993\xwechat_files\wxid_qppai8tm9nbm22_25c4\msg\file\2026-04\cricket_food_new_traces(1)dui jia.zip")
+CRICKET_ZIP    = DATA_ROOT / "raw" / "cricket_food_new_traces.zip"
 CRICKET_SUBDIR = "cricket_from_bento_07042026"
 FOOD_SUBDIR    = "food_bento"
 
 # New mice (147, 226, 228): all data in one zip
-NEW_FIGURE2_ZIP    = Path(r"C:\Users\10993\xwechat_files\wxid_qppai8tm9nbm22_25c4\msg\file\2026-04\new_for_figure2.zip")
-NEW_MICE_TRACES_DIR = Path(r"D:\neurons\figure2_7cond\new_mice_traces")
+NEW_FIGURE2_ZIP     = DATA_ROOT / "raw" / "new_for_figure2.zip"
+NEW_MICE_TRACES_DIR = Path(__file__).parent / "new_mice_traces"
 
 # New cricket data for old mice (01052026): better footprints + traces
-NEW_CRICKET_ZIP    = Path(r"D:\neurons\figure2_7cond\new_mice_traces\new_cricket_01052026.zip")
-NEW_CRICKET_DIR    = NEW_MICE_TRACES_DIR / "new_cricket_01052026"
+NEW_CRICKET_ZIP       = NEW_MICE_TRACES_DIR / "new_cricket_01052026.zip"
+NEW_CRICKET_DIR       = NEW_MICE_TRACES_DIR / "new_cricket_01052026"
 NEW_CRICKET_BENTO_DIR = NEW_CRICKET_DIR / "cricket_01052026_cell_traces"
 # old mice that have new cricket data (excludes 3141 which has no cricket, excludes 2097 not in analysis)
-NEW_CRICKET_MICE   = ["1891", "2021", "2099", "3118", "3152"]
+NEW_CRICKET_MICE      = ["1891", "2021", "2099", "3118", "3152"]
 
 # Footprint folders for each session (hub-and-spoke: hard is reference)
-FOOTPRINT_7COND = Path(r"C:\Users\10993\Desktop\MPIBI\pipeline\docs\data\7conditon")
-FOOTPRINT_FOOD  = Path(r"C:\Users\10993\Desktop\MPICODE\Social_Food\DATA\filtered\food")
+FOOTPRINT_7COND  = DATA_ROOT / "7condition"
+FOOTPRINT_FOOD   = DATA_ROOT / "food"
 
 # Pre-curated 4-session match table (69 neurons, already validated by MPIBI)
-MPIBI_MATCH_CSV    = FOOTPRINT_7COND / "final_4condition_wide_match.csv"
+MPIBI_MATCH_CSV  = FOOTPRINT_7COND / "final_4condition_wide_match.csv"
 # MPIBI material trace files — cell IDs match the match table
-MPIBI_TRACES_DIR   = Path(r"C:\Users\10993\Desktop\MPIBI\pipeline\docs\data\footprint_material\Traces")
+MPIBI_TRACES_DIR = DATA_ROOT / "footprint_material" / "Traces"
 
 # ─── Mice ─────────────────────────────────────────────────────────────────────
 OLD_MICE = ["1891", "2021", "2099", "3118", "3141", "3152"]

@@ -1,6 +1,6 @@
 """Build traces cache with pre=4s, post=2s for PC1 timecourse -4..2 plot."""
 import sys
-sys.path.insert(0, r"D:\neurons\figure2_7cond")
+sys.path.insert(0, str(Path(__file__).parent))
 import analyze
 
 CONDITIONS = ["hardsilicone", "softwood", "cricket", "sponge", "styrofoam", "food"]

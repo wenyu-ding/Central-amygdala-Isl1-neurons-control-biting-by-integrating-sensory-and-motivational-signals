@@ -16,9 +16,9 @@ warnings.filterwarnings("ignore")
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # ─── CONFIG ──────────────────────────────────────────────────
-OE_ROOT    = Path(r"D:\neurons\EMG_3q\chewing and biting\experiment3")
-SEG_DIR    = Path(r"D:\neurons\EMG_3q\outputs\chewbite\segments")
-OUTPUT_DIR = Path(r"D:\neurons\EMG_3q\outputs\chewbite")
+OE_ROOT    = Path(__file__).parent.parent / "EMG_3q" / "chewing and biting" / "experiment3"
+SEG_DIR    = Path(__file__).parent.parent / "EMG_3q" / "outputs" / "chewbite" / "segments"
+OUTPUT_DIR = Path(__file__).parent.parent / "EMG_3q" / "outputs" / "chewbite"
 
 FS          = 30_000
 BIT_VOLTS   = 0.195

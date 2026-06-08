@@ -16,8 +16,8 @@ warnings.filterwarnings("ignore")
 VIEW_ELEV = 9.8
 VIEW_AZIM = -15.1
 
-CACHE_DIR  = Path(r"D:\neurons\figure2_7cond\cache")
-OUT_PATH   = Path(r"D:\neurons\figure2_7cond\pca_manifold_3d_common_origin_postevent_0to0p5_curve_with_inkdots_elev9p8_azim-15p1.png")
+CACHE_DIR  = Path(__file__).parent / "cache"
+OUT_PATH   = Path(__file__).parent / "pca_manifold_3d_common_origin_postevent_0to0p5_curve_with_inkdots_elev9p8_azim-15p1.png"
 
 # draw order: dark first (bottom), light last (top) to minimize cross-interruption
 CONDITIONS  = ["hardsilicone", "softwood", "cricket", "sponge", "styrofoam", "food"]

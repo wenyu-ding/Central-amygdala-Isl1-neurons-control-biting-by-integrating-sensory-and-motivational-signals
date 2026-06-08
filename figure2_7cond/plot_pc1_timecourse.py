@@ -16,8 +16,8 @@ matplotlib.rcParams["pdf.fonttype"] = 42
 matplotlib.rcParams["ps.fonttype"]  = 42
 
 # ── config (must match replot_manifold_angle.py) ───────────────────────
-CACHE_DIR   = Path(r"D:\neurons\figure2_7cond\cache")
-OUT_DIR     = Path(r"D:\neurons\figure2_7cond\outputs\final")
+CACHE_DIR   = Path(__file__).parent / "cache"
+OUT_DIR     = Path(__file__).parent / "outputs" / "final"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 CONDITIONS  = ["hardsilicone", "softwood", "cricket", "sponge", "styrofoam", "food"]

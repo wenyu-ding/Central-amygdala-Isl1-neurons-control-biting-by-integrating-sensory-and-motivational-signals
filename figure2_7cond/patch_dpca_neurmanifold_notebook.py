@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 
-NOTEBOOK_PATH = Path(r"D:\neurons\figure2_7cond\dpca_neurmanifold.ipynb")
+NOTEBOOK_PATH = Path(__file__).parent / "dpca_neurmanifold.ipynb"
 
 
 def get_source(cell):

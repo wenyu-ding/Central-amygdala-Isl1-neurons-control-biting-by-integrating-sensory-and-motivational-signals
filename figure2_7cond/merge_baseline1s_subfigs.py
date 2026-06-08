@@ -4,7 +4,7 @@ from pypdf import PdfWriter, PdfReader
 import matplotlib.pyplot as plt
 import io
 
-BASE = Path(r"D:\neurons\figure2_7cond\outputs\hardsilicone_priority_baseline1s")
+BASE = Path(__file__).parent / "outputs" / "hardsilicone_priority_baseline1s"
 RECOLOR = BASE.parent / "hardsilicone_priority_baseline1s_recolor"
 OUT_PDF = BASE.parent / "hardsilicone_priority_baseline1s_ALL.pdf"
 

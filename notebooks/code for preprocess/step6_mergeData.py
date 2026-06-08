@@ -2,7 +2,7 @@ import pandas as pd
 import joblib
 import os
 import matplotlib.pyplot as plt
-os.chdir("C:/Users/ding/Documents/WenyuAnalysis/WenyuAnalysis/data/processed/")
+os.chdir("../../data/processed/")
 traces = pd.read_csv('228_cold_celltraces.csv', index_col=0)
 df = pd.read_csv("228_cold_behavior.csv",index_col="Time")
 df.columns = df.columns.get_level_values(0)
@@ -40,4 +40,4 @@ for _, row in behavior.iterrows():
         if lick_val == 1.0:
             print("lick at 1.0 assigned at CaTime:", ca_time)
 
-f2.to_csv('C:/Users/ding/Documents/WenyuAnalysis/WenyuAnalysis/data/final/228_cold_lick_label.csv', index=False)
+f2.to_csv('../../data/final/228_cold_lick_label.csv', index=False)
