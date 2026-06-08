@@ -106,7 +106,7 @@ for cond in CONDITIONS:
     yi = interp1d(t_idx, y, kind=kind)(t_fine)
     zi = interp1d(t_idx, z, kind=kind)(t_fine)
 
-    # 曲线固定半透明，突出点的从虚到实效果
+    # curve fixed semi-transparent, dots fade from dashed to solid
     seg_end = min(end_fine, n_fine - 1)
     for lw_l, base_alpha in [(5, 0.06), (2.0, 0.45)]:
         for i in range(onset_fine, seg_end):
@@ -116,7 +116,7 @@ for cond in CONDITIONS:
                     color=color, lw=lw_l, alpha=seg_alpha,
                     solid_capstyle="round", solid_joinstyle="round")
 
-    # 150 evenly spaced ink dots: color 由浅到深 + alpha 从虚到实
+    # 150 evenly spaced ink dots: color  + alpha 
     rgb_full  = np.array(mcolors.to_rgb(color))
     seg_end_clamped = min(end_fine, n_fine - 1)
     dot_indices = np.linspace(onset_fine, seg_end_clamped, 312).astype(int)

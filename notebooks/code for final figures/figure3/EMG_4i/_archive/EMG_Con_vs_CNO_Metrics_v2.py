@@ -1,7 +1,7 @@
 """
-EMG Con vs CNO Metrics Analysis (修改版)
-- 删除了 Notch Filter
-- 改进了 Peak Amplitude 计算（使用窗口最大值 + 顶部通道）
+EMG Con vs CNO Metrics Analysis (revised)
+-  Notch Filter
+-  Peak Amplitude  + 
 
 Pipeline: CAR → Bandpass (350-7000 Hz) → Peak Analysis
 """
@@ -30,25 +30,25 @@ df_bites = pd.read_csv(BITES_PATH)
 print(f"Loaded {len(df_index)} trials and {len(df_bites)} bite events")
 
 # ============================================================================
-# 2. Processing Helper Functions (修改版 - 无 Notch Filter)
+# 2. Processing Helper Functions ( -  Notch Filter)
 # ============================================================================
 
 def apply_bandpass_filter(x, fs, lo=350, hi=7000, order=4):
-    """Bandpass filter 350-7000 Hz (适合高频EMG)"""
+    """Bandpass filter 350-7000 Hz (EMG)"""
     b, a = butter(N=order, Wn=[lo/(fs/2), hi/(fs/2)], btype='band')
     return filtfilt(b, a, x, axis=-1)
 
 
 def process_emg_waveform(traces, fs):
     """
-    Full processing: CAR → Bandpass (无 Notch Filter)
+    Full processing: CAR → Bandpass ( Notch Filter)
     
     traces: (n_channels, n_samples)
     Returns: bandpass filtered signal (n_channels, n_samples)
     """
     # CAR: subtract mean across channels at each time point
     car = traces - np.mean(traces, axis=0, keepdims=True)
-    # Bandpass (跳过 notch filter)
+    # Bandpass ( notch filter)
     bp = apply_bandpass_filter(car, fs)
     return bp
 
@@ -79,7 +79,7 @@ def detect_bites_zscore(envelope_trace, fs, z_threshold=2.5, min_interval_ms=50)
 def get_peak_amplitude(processed, peak_idx, fs, window_ms=5, top_n_channels=4):
     """
     Get peak amplitude using max value within a window around the peak.
-    改进版：使用窗口内最大值 + 只取顶部通道
+     + 
     
     Parameters:
     - processed: (n_channels, n_samples), bandpass filtered signal
@@ -191,7 +191,7 @@ for trial_num in df_bites['trial'].unique():
             if traces.shape[1] < 100:
                 continue
             
-            # Process: CAR → Bandpass (无 Notch)
+            # Process: CAR → Bandpass ( Notch)
             processed = process_emg_waveform(traces, fs)
             
             # Get envelope
@@ -203,7 +203,7 @@ for trial_num in df_bites['trial'].unique():
             
             all_peaks_in_bouts.append(len(peaks))
             
-            # Get peak amplitude (改进版: 窗口最大值 + 顶部通道)
+            # Get peak amplitude (:  + )
             if len(peaks) > 0:
                 for peak_idx in peaks:
                     if peak_idx < processed.shape[1]:

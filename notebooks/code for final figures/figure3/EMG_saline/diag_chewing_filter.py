@@ -1,6 +1,6 @@
 """
-诊断：不同高通截止频率对 chewing 信号的影响
-比较 raw / 5-500 Hz / 10-500 Hz / 20-500 Hz (当前)
+Diagnostics: effect of different high-pass cutoff frequencies on chewing signal
+ raw / 5-500 Hz / 10-500 Hz / 20-500 Hz ()
 """
 import json, warnings
 import numpy as np
@@ -18,12 +18,12 @@ FS      = 30_000
 BV      = 0.195
 DS      = 30
 
-# chewing 窗口：t=152.3s（之前扫描选出的最佳 chewing 窗口）
+# chewing t=152.3s chewing 
 T0_CHEW = 152.3
-WIN_S   = 10       # 只看 10s，清楚一些
+WIN_S   = 10       #  10s
 CHANNELS = [2, 5]  # CH3, CH6
 
-# 50 Hz 陷波（所有版本都加，排除工频干扰的影响）
+# 50 Hz 
 _notch_sos = []
 for f0 in range(50, 500, 50):
     b, a = iirnotch(f0, Q=30, fs=FS)
@@ -42,7 +42,7 @@ def car(arr):
 def make_bp(lo, hi, order=4):
     return butter(order, [lo, hi], btype="bandpass", fs=FS, output="sos")
 
-# 加载原始数据
+# 
 rec_path = OE_ROOT / SAL_REC
 with open(rec_path / "structure.oebin") as f:
     s = json.load(f)
@@ -58,10 +58,10 @@ offset = f0 * n_ch * 2
 raw = np.fromfile(dat, dtype=np.int16, count=count, offset=offset)
 arr_raw = raw.reshape(-1, n_ch).astype(np.float32) * BV
 
-# CAR + 陷波（共用）
+# CAR + 
 arr_base = notch(car(arr_raw))
 
-# 四种版本
+# 
 versions = [
     ("Raw (CAR+Notch only)", arr_base[::DS, :]),
     ("5–500 Hz",  sosfiltfilt(make_bp(5,  500), arr_base, axis=0)[::DS, :]),
@@ -76,7 +76,7 @@ fig, axes = plt.subplots(len(CHANNELS), len(versions),
                           gridspec_kw={"hspace": 0.4, "wspace": 0.12})
 
 for row, ch in enumerate(CHANNELS):
-    # 统一 y 轴：用 raw 版本的范围
+    #  y  raw 
     raw_sig = versions[0][1][:, ch]
     ylim = max(abs(raw_sig).max() * 1.1, 200)
 

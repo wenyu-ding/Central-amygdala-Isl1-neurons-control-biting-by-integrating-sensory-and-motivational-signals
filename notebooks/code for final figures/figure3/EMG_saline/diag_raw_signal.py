@@ -1,6 +1,6 @@
 """
-诊断：saline 原始信号频率特征
-加载 10s 原始数据（不滤波），画波形 + 功率谱
+Diagnostics: saline raw signal frequency characteristics
+ 10s  + 
 """
 import json
 import numpy as np
@@ -45,7 +45,7 @@ fig, axes = plt.subplots(len(CHANNELS), 2, figsize=(16, 3 * len(CHANNELS)),
 for i, ch in enumerate(CHANNELS):
     sig = arr[:, ch]
 
-    # 左：原始波形
+    # 
     ax = axes[i, 0]
     ax.plot(t, sig, lw=0.3, color="0.3")
     ax.set_xlim(0, DIAG_S)
@@ -55,7 +55,7 @@ for i, ch in enumerate(CHANNELS):
     if i == 0:
         ax.set_title("Raw waveform (no filter)", fontsize=10)
 
-    # 右：功率谱
+    # 
     ax2 = axes[i, 1]
     freqs, psd = welch(sig, fs=FS, nperseg=4096)
     ax2.semilogy(freqs, psd, lw=0.8, color="0.3")

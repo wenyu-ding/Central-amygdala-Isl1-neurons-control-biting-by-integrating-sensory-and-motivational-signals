@@ -1,7 +1,7 @@
 """
-EMG_4i 波形图 - 原始 EMG_4i 参数设置
-±3000 µV, 1 s × 1 mV scale, 5 秒窗口
-输出为 PDF 格式
+EMG_4i waveform - original EMG_4i parameter settings
+±3000 µV, 1 s × 1 mV scale, 5 
+ PDF 
 """
 import os, json, warnings
 import numpy as np
@@ -169,12 +169,12 @@ for row, (muscle_label, ch_list) in enumerate(MUSCLES):
                     '1 mV', ha='left', va='center', fontsize=10)
 
 # Save as PDF
-pdf_out = OUT_DIR / '波形图' / 'EMG_4i_waveforms_4i_original_style.pdf'
+pdf_out = OUT_DIR / '' / 'EMG_4i_waveforms_4i_original_style.pdf'
 os.makedirs(pdf_out.parent, exist_ok=True)
 plt.savefig(pdf_out, format='pdf', bbox_inches='tight')
 print(f'\nSaved: {pdf_out}')
 
 # Also save PNG for quick preview
-png_out = OUT_DIR / '波形图' / 'EMG_4i_waveforms_4i_original_style.png'
+png_out = OUT_DIR / '' / 'EMG_4i_waveforms_4i_original_style.png'
 plt.savefig(png_out, dpi=200, bbox_inches='tight')
 print(f'Saved: {png_out}')

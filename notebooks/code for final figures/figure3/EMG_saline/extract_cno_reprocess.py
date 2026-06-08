@@ -1,8 +1,8 @@
 """
-从 CNO 原始数据重新提取 biting/chewing 窗口
-使用和 saline 完全相同的预处理：
-  CAR（16通道均值）+ 50Hz陷波（谐波至450Hz）+ 带通 5–500 Hz
-输出：npy 文件，shape (n_samples_ds, 16)，已降采样至 1kHz
+Re-extract biting/chewing windows from CNO raw data
+ saline 
+  CAR16+ 50Hz450Hz+  5–500 Hz
+npy shape (n_samples_ds, 16) 1kHz
 """
 import json, warnings
 import numpy as np
@@ -24,7 +24,7 @@ DS  = 30
 REC_MAP = {11: "recording1", 12: "recording2", 13: "recording3",
            14: "recording4", 15: "recording5"}
 
-# CNO 目标窗口
+# CNO 
 WINDOWS = [
     # (trial, behavior, t_start_in_trial, win_s, label)
     (15, "biting",  802.325, 30, "cno_biting_t15b12_30s"),
@@ -39,7 +39,7 @@ for _f in range(50, 500, 50):
 sos_bp = butter(4, [5, 500], btype="bandpass", fs=FS, output="sos")
 
 def preprocess(arr):
-    """CAR（16ch均值）+ 50Hz陷波 + 5–500Hz 带通"""
+    """CAR16ch+ 50Hz + 5–500Hz """
     out = arr[:, :16] - arr[:, :16].mean(axis=1, keepdims=True)
     for sn in _notch_sos:
         for ch in range(16):
@@ -62,8 +62,8 @@ for (trial, behavior, t0_abs, win_s, label) in WINDOWS:
     rec_start_s  = sn[0] / FS
     total_frames = len(sn)
 
-    # t0_abs 是 trial 时间（行为文件），需要转换为 recording 内偏移
-    t0_rec = t0_abs   # 行为文件 t=0 对应 recording 开始
+    # t0_abs  trial  recording 
+    t0_rec = t0_abs   #  t=0  recording 
     f0 = int(t0_rec * FS)
     f1 = min(total_frames, f0 + win_s * FS)
 

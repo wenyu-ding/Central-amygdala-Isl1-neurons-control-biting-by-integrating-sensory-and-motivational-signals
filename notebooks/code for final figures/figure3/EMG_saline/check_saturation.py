@@ -1,5 +1,5 @@
 """
-检查各通道是否有ADC饱和（超过int16范围的95%）
+Check each channel for ADC saturation (>95% of int16 range)
 ADC range: ±32767 counts = ±6389 µV (at 0.195 µV/count)
 """
 import json
@@ -20,7 +20,7 @@ n_ch = cont["num_channels"]
 sn   = np.load(rec_path / "continuous" / cont["folder_name"] / "sample_numbers.npy")
 total_frames = len(sn)
 
-# 取 t=190-260s 这段（包含 biting 和 chewing），检查 raw int16 值
+#  t=190-260s  biting  chewing raw int16 
 t0, t1 = 190, 260
 f0 = int(t0 * FS)
 f1 = min(total_frames, int(t1 * FS))

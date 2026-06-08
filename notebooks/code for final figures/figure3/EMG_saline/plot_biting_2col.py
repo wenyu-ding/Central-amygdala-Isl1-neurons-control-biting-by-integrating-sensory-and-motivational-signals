@@ -70,7 +70,7 @@ df["t"]      = pd.to_numeric(df["t"],      errors="coerce")
 df["biting"] = pd.to_numeric(df["biting"], errors="coerce").fillna(0)
 df = df.dropna(subset=["t"]).reset_index(drop=True)
 
-# 找所有 biting span >= WIN_S
+# find all biting spans >= WIN_S
 def get_bite_spans(min_dur=WIN_S + 2):
     vals  = df["biting"].values
     times = df["t"].values
@@ -103,13 +103,13 @@ def read_uv(t0, t1):
     raw = np.fromfile(dat, dtype=np.int16, count=count, offset=offset)
     return raw.reshape(-1, n_ch).astype(np.float32) * BV
 
-# 从每个长 biting span 中取中间 WIN_S，选噪声最低的
+#  biting span  WIN_S
 best_score = np.inf
 best_arr   = None
 best_t0    = None
 
 for (t_start, t_end) in bite_spans:
-    # 从中间开始尝试，步进5s
+    # 5s
     mid = (t_start + t_end) / 2
     for t0 in np.arange(t_start + 1, t_end - WIN_S - 1, 5):
         raw_arr = read_uv(t0, t0 + WIN_S)

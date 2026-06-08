@@ -1,7 +1,7 @@
 """
-EMG_3q 波形图 - 使用 EMG_4i 的参数设置
-基于 EMG_4i 的风格重新绘制 EMG_3q 数据
-输出为 PDF 格式
+EMG_3q waveform - using EMG_4i parameter settings
+ EMG_4i  EMG_3q 
+ PDF 
 """
 import os, json, warnings
 import numpy as np
@@ -169,13 +169,13 @@ for row, (muscle_label, ch_list) in enumerate(MUSCLES):
                     '1 mV', ha='left', va='center', fontsize=10)
 
 # Save as PDF
-pdf_out = OUT_DIR / '波形图' / 'EMG_3q_waveforms_4i_original_style.pdf'
+pdf_out = OUT_DIR / '' / 'EMG_3q_waveforms_4i_original_style.pdf'
 os.makedirs(pdf_out.parent, exist_ok=True)
 plt.savefig(pdf_out, format='pdf', bbox_inches='tight', dpi=300)
 print(f'\nSaved: {pdf_out}')
 
 # Also save PNG for quick preview
-png_out = OUT_DIR / '波形图' / 'EMG_3q_waveforms_4i_original_style.png'
+png_out = OUT_DIR / '' / 'EMG_3q_waveforms_4i_original_style.png'
 plt.savefig(png_out, dpi=300, bbox_inches='tight')
 print(f'Saved: {png_out}')
 

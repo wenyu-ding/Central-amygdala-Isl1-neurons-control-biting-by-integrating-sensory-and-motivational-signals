@@ -1,8 +1,8 @@
 """
-EMG_3q 波形图 - 每个通道单独显示（使用预处理数据）
-saline: trial07_bout007, 偏移 30.0s (对应绝对时间 476.275s)
-CNO:    trial08_bout001, 偏移 120.0s
-每个 panel 叠放该肌肉组所有通道
+EMG_3q waveform - per-channel display using preprocessed data
+saline: trial07_bout007,  30.0s ( 476.275s)
+CNO:    trial08_bout001,  120.0s
+ panel 
 """
 import os, warnings
 import numpy as np
@@ -13,7 +13,7 @@ warnings.filterwarnings('ignore')
 
 BASE_DIR = Path(__file__).parent
 PREP_DIR  = BASE_DIR / 'outputs' / 'emg_preprocessed'
-OUT_DIR   = BASE_DIR / 'outputs' / 'figures' / '波形图'
+OUT_DIR   = BASE_DIR / 'outputs' / 'figures' / ''
 os.makedirs(OUT_DIR, exist_ok=True)
 
 FS       = 30000

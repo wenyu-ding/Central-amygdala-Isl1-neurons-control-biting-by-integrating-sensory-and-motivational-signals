@@ -1,6 +1,6 @@
 """
-EMG_4i 波形图 - 40秒窗口, 500µV scale
-输出为 PDF 格式
+EMG_4i waveform - 40s window, 500uV scale
+ PDF 
 """
 import os, json, warnings
 import numpy as np
@@ -19,7 +19,7 @@ FS        = 30000
 BIT_VOLTS = 0.195
 FREQ_LO, FREQ_HI, ORDER = 20, 500, 4
 DECIMATE  = 30
-WIN_S     = 40           # 40秒窗口
+WIN_S     = 40           # 40
 YLIM      = 2000.0       # ±2000 µV
 
 # Colors
@@ -142,9 +142,9 @@ for row, (muscle_label, ch_list) in enumerate(MUSCLES):
             ax.text(sb_x2 + 0.6, sb_y + sb_h / 2,
                     '500 µV', ha='left', va='center', fontsize=10)
 
-pdf_out = OUT_DIR / '波形图' / 'EMG_4i_waveforms_40s_ylim2000.pdf'
+pdf_out = OUT_DIR / '' / 'EMG_4i_waveforms_40s_ylim2000.pdf'
 plt.savefig(pdf_out, format='pdf', bbox_inches='tight')
-png_out = OUT_DIR / '波形图' / 'EMG_4i_waveforms_40s_ylim2000.png'
+png_out = OUT_DIR / '' / 'EMG_4i_waveforms_40s_ylim2000.png'
 plt.savefig(png_out, dpi=200, bbox_inches='tight')
 plt.close()
 

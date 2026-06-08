@@ -1,6 +1,6 @@
 """
-坏道检测 — saline recording3
-对全段录制（抽样）计算每通道 RMS、相关性，标记坏道
+Bad channel detection - saline recording3
+ RMS
 """
 import json, warnings
 import numpy as np
@@ -20,7 +20,7 @@ FS      = 30_000
 BV      = 0.195
 DS      = 30
 
-# ── filter（同主流程）───────────────────────────────────────────────
+# ── filter───────────────────────────────────────────────
 _notch_sos = []
 for _f in range(50, 500, 50):
     b, a = iirnotch(_f, Q=30, fs=FS)
@@ -36,7 +36,7 @@ def preprocess(arr):
         out[:, ch] = sosfiltfilt(sos_bp, out[:, ch])
     return out
 
-# ── 加载全段录制（每30s取一个5s片段，共约30个采样点）──────────────
+# ── 30s5s30──────────────
 print("Loading recording3 for bad channel detection...")
 rec_path = OE_ROOT / SAL_REC
 with open(rec_path / "structure.oebin") as f:
@@ -49,8 +49,8 @@ total_frames = len(sn)
 total_s = total_frames / FS
 print(f"  Total duration: {total_s:.0f}s")
 
-SAMPLE_WIN_S = 5    # 每次取5s
-SAMPLE_STEP  = 30   # 每30s采一次
+SAMPLE_WIN_S = 5    # 5s
+SAMPLE_STEP  = 30   # 30s
 
 rms_per_win = []   # (n_wins, 16)
 t_samples   = []
@@ -68,16 +68,16 @@ for t0 in range(30, int(total_s) - SAMPLE_WIN_S, SAMPLE_STEP):
     t_samples.append(t0)
 
 rms_per_win = np.array(rms_per_win)   # (n_wins, 16)
-rms_median  = np.median(rms_per_win, axis=0)  # (16,) — 每通道中位 RMS
+rms_median  = np.median(rms_per_win, axis=0)  # (16,) —  RMS
 rms_global_med = np.median(rms_median)
 
 print(f"\nPer-channel median RMS (uV):")
 for ch in range(16):
     print(f"  CH{ch+1:2d}: {rms_median[ch]:6.1f} uV")
 
-# ── 坏道判断 ────────────────────────────────────────────────────────
-# 低于全局中位数的 15%：脱落
-# 高于全局中位数的 5倍：持续噪声
+# ──  ────────────────────────────────────────────────────────
+#  15%
+#  5
 BAD_LOW  = rms_global_med * 0.15
 BAD_HIGH = rms_global_med * 5.0
 
@@ -92,8 +92,8 @@ print(f"  All bad channels: {[f'CH{c+1}' for c in bad_all]}")
 good_ch = [ch for ch in range(16) if ch not in bad_all]
 print(f"  Good channels ({len(good_ch)}): {[f'CH{c+1}' for c in good_ch]}")
 
-# ── 通道间相关性（用好道验证）────────────────────────────────────────
-# 用一个代表性 30s 片段计算相关矩阵
+# ── ────────────────────────────────────────
+#  30s 
 f0 = int(200 * FS); f1 = min(total_frames, f0 + 30 * FS)
 count  = (f1 - f0) * n_ch
 offset = f0 * n_ch * 2
@@ -109,7 +109,7 @@ for ch in range(16):
     flag = " <-- low corr" if mean_corr[ch] < 0.1 else ""
     print(f"  CH{ch+1:2d}: {mean_corr[ch]:.3f}{flag}")
 
-# ── 图 ──────────────────────────────────────────────────────────────
+# ──  ──────────────────────────────────────────────────────────────
 fig, axes = plt.subplots(1, 3, figsize=(18, 5),
                           gridspec_kw={"wspace": 0.35})
 
@@ -140,11 +140,11 @@ ax.set_yticks(range(16)); ax.set_yticklabels(CH_NAMES, fontsize=7)
 ax.set_xlabel("Time sample (every 30s)")
 ax.set_title("RMS over time (heatmap)", fontweight="bold")
 plt.colorbar(im, ax=ax, label="RMS (µV)", shrink=0.8)
-# 标记坏道
+# 
 for ch in bad_all:
     ax.axhline(ch, color="cyan", lw=1.5, alpha=0.8)
 
-# 3. 相关性矩阵
+# 3. 
 ax = axes[2]
 im2 = ax.imshow(np.abs(corr), cmap="RdYlGn", vmin=0, vmax=0.5,
                 aspect="auto", origin="lower")
@@ -159,7 +159,7 @@ plt.savefig(out, dpi=150, bbox_inches="tight", facecolor="white")
 print(f"\nSaved: {out}")
 plt.show()
 
-# ── 保存坏道列表 ────────────────────────────────────────────────────
+# ──  ────────────────────────────────────────────────────
 import pandas as pd
 bad_df = pd.DataFrame({
     "channel": [f"CH{ch+1}" for ch in range(16)],

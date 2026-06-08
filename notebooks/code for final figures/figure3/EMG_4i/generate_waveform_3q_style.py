@@ -1,7 +1,7 @@
 """
-EMG_4i 波形图 - 使用 EMG_3q 的参数设置
-基于 EMG_3q 的风格重新绘制 EMG_4i 数据
-输出为 PDF 格式
+EMG_4i waveform - using EMG_3q parameter settings
+ EMG_3q  EMG_4i 
+ PDF 
 """
 import os, json, warnings
 import numpy as np

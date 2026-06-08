@@ -42,11 +42,11 @@ C_CNO = (41/255, 123/255, 183/255)
 
 sos_bp = butter(ORDER, [FREQ_LO, FREQ_HI], btype="bandpass", fs=FS, output="sos")
 
-# 50 Hz 陷波 + 谐波（100~450 Hz，步长50）
+# 50 Hz notch + harmonics (100-450 Hz, step 50)
 _notch_sos = []
 for _f0 in range(50, 500, 50):
     _b, _a = iirnotch(_f0, Q=30, fs=FS)
-    # 转成 sos 格式
+    #  sos 
     from scipy.signal import tf2sos
     _notch_sos.append(tf2sos(_b, _a))
 

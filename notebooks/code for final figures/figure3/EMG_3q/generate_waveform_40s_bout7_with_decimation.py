@@ -1,6 +1,6 @@
 """
-EMG_3q 波形图 - 40秒窗口，bout7的20-60s，带降采样
-输出为 PDF 格式
+EMG_3q waveform - 40s window, bout7 20-60s, with decimation
+ PDF 
 """
 import os, json, warnings
 import numpy as np
@@ -18,13 +18,13 @@ os.makedirs(OUT_DIR, exist_ok=True)
 FS        = 30000
 BIT_VOLTS = 0.195
 FREQ_LO, FREQ_HI, ORDER = 20, 500, 4
-DECIMATE  = 30           # 降采样：30kHz → 1kHz
-WIN_S     = 40           # 40秒窗口
+DECIMATE  = 30           # 30kHz → 1kHz
+WIN_S     = 40           # 40
 YLIM      = 2000.0       # ±2000 µV
 
-# Colors (灰色+深蓝)
-C_SAL = (0.8, 0.8, 0.8)           # 灰色
-C_CNO = (41/255, 123/255, 183/255)  # #297BB7 深蓝
+# Colors (+)
+C_SAL = (0.8, 0.8, 0.8)           # 
+C_CNO = (41/255, 123/255, 183/255)  # #297BB7 
 
 MASSETER_CLEAN = [0, 1, 2, 3, 13, 14, 15]
 TEMPORALIS = [4, 5, 6, 7, 8, 9, 10, 11]
@@ -33,8 +33,8 @@ EMG_CH     = list(range(16))
 
 spacing = YLIM * 2
 
-# bout7开始时间 = 446.275s
-# 取20-60s = 446.275+20 到 446.275+60 = 466.275 到 506.275
+# bout7 = 446.275s
+# 20-60s = 446.275+20  446.275+60 = 466.275  506.275
 BOUT7_START = 446.275
 
 EXAMPLES = {
@@ -84,7 +84,7 @@ def compute_envelope(arr, bad_set, ch_list):
     traces  = np.stack([sosfiltfilt(sos, arr[:, c]) for c in good_ch], axis=1)
     mean_sig = traces.mean(axis=1)
 
-    # 降采样显示
+    # 
     return mean_sig[::DECIMATE]
 
 
@@ -125,7 +125,7 @@ for row, (muscle_label, ch_list) in enumerate(MUSCLES):
         mi = row
         ci = col
 
-        # 只显示第一个示例
+        # 
         env      = np.clip(envelopes[(ci, mi, 0)], -YLIM, YLIM)
         offset   = 0
 
@@ -153,11 +153,11 @@ for row, (muscle_label, ch_list) in enumerate(MUSCLES):
                     '500 µV', ha='left', va='center', fontsize=10)
 
 # Save
-pdf_out = OUT_DIR / '波形图' / 'EMG_3q_waveforms_40s_bout7_decimated.pdf'
+pdf_out = OUT_DIR / '' / 'EMG_3q_waveforms_40s_bout7_decimated.pdf'
 os.makedirs(pdf_out.parent, exist_ok=True)
 plt.savefig(pdf_out, format='pdf', bbox_inches='tight', dpi=300)
 print(f'\nSaved: {pdf_out}')
 
-png_out = OUT_DIR / '波形图' / 'EMG_3q_waveforms_40s_bout7_decimated.png'
+png_out = OUT_DIR / '' / 'EMG_3q_waveforms_40s_bout7_decimated.png'
 plt.savefig(png_out, dpi=300, bbox_inches='tight')
 print(f'Saved: {png_out}')

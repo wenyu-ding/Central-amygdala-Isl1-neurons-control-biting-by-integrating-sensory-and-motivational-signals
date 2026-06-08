@@ -1,7 +1,7 @@
 """
-EMG + 行为标注 overlay
-Saline recording3 (Trial 2) — 行为标注来自 behavior_annotated/Trial 2(1).xlsx
-显示 60s 窗口，biting=橙色底色，chewing=蓝色底色
+EMG + behavior annotation overlay
+Saline recording3 (Trial 2) —  behavior_annotated/Trial 2(1).xlsx
+ 60s biting=chewing=
 CH3 (Masseter) + CH6 (Temporalis)
 """
 import json, warnings
@@ -28,7 +28,7 @@ BV        = 0.195
 DS        = 30
 FS_DS     = FS // DS
 
-# 显示窗口：选一段有明显 biting/chewing 交替的区域
+#  biting/chewing 
 T0    = 200.0
 WIN_S = 80
 
@@ -82,7 +82,7 @@ df["biting"]  = pd.to_numeric(df["biting"],  errors="coerce").fillna(0)
 df["chewing"] = pd.to_numeric(df["chewing"], errors="coerce").fillna(0)
 df = df.dropna(subset=["t"]).reset_index(drop=True)
 
-# 取窗口内行为事件
+# 
 win = df[(df["t"] >= T0) & (df["t"] <= T0 + WIN_S)].copy()
 win["t_rel"] = win["t"] - T0
 
@@ -108,7 +108,7 @@ print(f"Window t={T0:.0f}–{T0+WIN_S:.0f}s")
 print(f"  Biting spans : {len(bite_spans)}")
 print(f"  Chewing spans: {len(chew_spans)}")
 
-# ── TTL 也叠加（细线）用于对比 ──────────────────────────────────────
+# ── TTL  ──────────────────────────────────────
 ttl_dir  = rec_path / "events" / "Acquisition_Board-100.acquisition_board" / "TTL"
 ts_ttl   = np.load(ttl_dir / "timestamps.npy")
 states   = np.load(ttl_dir / "states.npy")
@@ -124,17 +124,17 @@ fig, axes = plt.subplots(len(CHANNELS), 1, figsize=(20, 2.2 * len(CHANNELS)),
 for i, (ch, ch_name) in enumerate(zip(CHANNELS, CH_NAMES)):
     ax = axes[i]
 
-    # 行为底色
+    # 
     for t0s, t1s in bite_spans:
         ax.axvspan(t0s, t1s, color=C_BITE, alpha=0.40, lw=0)
     for t0s, t1s in chew_spans:
         ax.axvspan(t0s, t1s, color=C_CHEW, alpha=0.40, lw=0)
 
-    # TTL ON 竖线（细虚线，仅供参考）
+    # TTL ON 
     for t_on in on_ts_win:
         ax.axvline(t_on, color="0.6", lw=0.6, ls="--", alpha=0.5)
 
-    # EMG 波形
+    # EMG 
     ax.plot(t_ax, arr_ds[:, ch], color="0.15", lw=0.5, alpha=0.9)
 
     ax.set_xlim(0, WIN_S)

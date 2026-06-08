@@ -135,7 +135,7 @@ pvals = {}
 for g in GROUPS:
     _, pvals[g] = ttest_ind(bite_gpeak[g], chew_gpeak[g])
 
-# 导出 per-event 数据 CSV
+# export per-event data CSV
 rows = []
 for g in GROUPS:
     for val in bite_gpeak[g]:
